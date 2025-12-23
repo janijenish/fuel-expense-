@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Expense Estimator</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5f6fa;
+            --text-color: #2c3e50;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #e8f4fd;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .result h2 {
+            margin: 0;
+            color: var(--text-color);
+            font-size: 1.2rem;
+        }
+
+        .result .cost {
+            display: block;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        .unit-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .unit-toggle label {
+            display: inline-flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .unit-toggle input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Fuel Expense Estimator</h1>
+
+    <!--
+    <div class="unit-toggle">
+        <label>
+            <input type="radio" name="unit" value="metric" checked onchange="updateLabels()"> Metric (km, L)
+        </label>
+        <label>
+            <input type="radio" name="unit" value="imperial" onchange="updateLabels()"> Imperial (miles, gal)
+        </label>
+    </div>
+    -->
+
+    <div class="input-group">
+        <label for="distance">Trip Distance (km)</label>
+        <input type="number" id="distance" placeholder="e.g. 500" min="0" step="0.1">
+    </div>
+
+    <div class="input-group">
+        <label for="efficiency">Fuel Consumption (L/100km)</label>
+        <input type="number" id="efficiency" placeholder="e.g. 8.5" min="0" step="0.1">
+    </div>
+
+    <div class="input-group">
+        <label for="price">Fuel Price ($/L)</label>
+        <input type="number" id="price" placeholder="e.g. 1.50" min="0" step="0.01">
+    </div>
+
+    <button onclick="calculateCost()">Calculate</button>
+
+    <div class="result" id="result-box" style="display: none;">
+        <h2>Estimated Fuel Cost</h2>
+        <span class="cost" id="total-cost">$0.00</span>
+    </div>
+</div>
+
+<script>
+    function calculateCost() {
+        const distance = parseFloat(document.getElementById('distance').value);
+        const efficiency = parseFloat(document.getElementById('efficiency').value);
+        const price = parseFloat(document.getElementById('price').value);
+
+        if (isNaN(distance) || isNaN(efficiency) || isNaN(price)) {
+            alert('Please enter valid numbers for all fields.');
+            return;
+        }
+
+        // Calculation: (Distance / 100) * Efficiency * Price
+        // Assuming Metric: Distance in km, Efficiency in L/100km, Price in $/L
+
+        const litersNeeded = (distance / 100) * efficiency;
+        const totalCost = litersNeeded * price;
+
+        const costElement = document.getElementById('total-cost');
+        costElement.textContent = '$' + totalCost.toFixed(2);
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+    }
+
+    // Optional: Add event listeners to input fields to calculate on change
+    // const inputs = document.querySelectorAll('input[type="number"]');
+    // inputs.forEach(input => {
+    //     input.addEventListener('input', calculateCost);
+    // });
+</script>
+
+</body>
+</html>
